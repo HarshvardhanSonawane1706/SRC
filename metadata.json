@@ -1,0 +1,6 @@
+{
+  "name": "JIT SRC — Students' Representative Council",
+  "description": "Official portal of the Jhulelal Institute of Technology Students' Representative Council (JIT SRC), Nagpur — featuring council leadership, upcoming and past campus events, multi-form event registration, and Google Sheets integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

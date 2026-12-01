@@ -1,0 +1,297 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'sonawaneh1710@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'status', 'date', 'venue',
+          'summary', 'description', 'featured', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'status', 'date', 'time', 'venue',
+          'summary', 'description', 'coverImage', 'highlights',
+          'attendeesCount', 'featured', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.category is string && data.category in ['Technical', 'Cultural', 'Sports', 'Parliamentary', 'Literary', 'Social Welfare']
+        && data.status is string && data.status in ['upcoming', 'past']
+        && data.date is string && data.date.size() >= 4 && data.date.size() <= 30
+        && (!('time' in data) || (data.time is string && data.time.size() <= 50))
+        && data.venue is string && data.venue.size() >= 2 && data.venue.size() <= 140
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 360
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 3500
+        && (!('coverImage' in data) || (data.coverImage is string && data.coverImage.size() <= 500))
+        && (!('highlights' in data) || (
+          data.highlights is list && data.highlights.size() <= 8 &&
+          (data.highlights.size() == 0 || (data.highlights[0] is string && data.highlights[0].size() <= 200))
+        ))
+        && (!('attendeesCount' in data) || (data.attendeesCount is number && data.attendeesCount >= 0 && data.attendeesCount <= 100000))
+        && data.featured is bool
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationForm(data, eventId) {
+      return data.keys().hasAll([
+          'eventId', 'title', 'formType', 'isOpen', 'fields', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'eventId', 'title', 'formType', 'description', 'isOpen', 'deadline',
+          'maxCapacity', 'fields', 'googleSheetId', 'googleSheetName',
+          'googleSheetUrl', 'appsScriptWebhookUrl', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.eventId == eventId
+        && isValidId(data.eventId)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.formType is string && data.formType.size() >= 2 && data.formType.size() <= 80
+        && (!('description' in data) || (data.description is string && data.description.size() <= 600))
+        && data.isOpen is bool
+        && (!('deadline' in data) || (data.deadline is string && data.deadline.size() <= 40))
+        && (!('maxCapacity' in data) || (data.maxCapacity is number && data.maxCapacity >= 0 && data.maxCapacity <= 10000))
+        && data.fields is list && data.fields.size() <= 25
+        && (data.fields.size() == 0 || (data.fields[0] is map && data.fields[0].label is string && data.fields[0].label.size() <= 120))
+        && (!('googleSheetId' in data) || (data.googleSheetId is string && data.googleSheetId.size() <= 120))
+        && (!('googleSheetName' in data) || (data.googleSheetName is string && data.googleSheetName.size() <= 120))
+        && (!('googleSheetUrl' in data) || (data.googleSheetUrl is string && data.googleSheetUrl.size() <= 320))
+        && (!('appsScriptWebhookUrl' in data) || (data.appsScriptWebhookUrl is string && data.appsScriptWebhookUrl.size() <= 400))
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistration(data, eventId, formId) {
+      return data.keys().hasAll([
+          'eventId', 'formId', 'formTitle', 'studentName', 'email',
+          'phone', 'department', 'year', 'rollNumber', 'answers',
+          'status', 'sheetSynced', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventId', 'formId', 'formTitle', 'studentName', 'email',
+          'phone', 'department', 'year', 'rollNumber', 'answers',
+          'status', 'sheetSynced', 'sheetSyncedAt', 'createdAt'
+        ])
+        && data.eventId == eventId
+        && data.formId == formId
+        && isValidId(data.eventId)
+        && isValidId(data.formId)
+        && data.formTitle is string && data.formTitle.size() >= 1 && data.formTitle.size() <= 140
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120
+        && isValidEmail(data.email)
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24
+        && data.department is string && data.department.size() >= 2 && data.department.size() <= 80
+        && data.year is string && data.year.size() >= 1 && data.year.size() <= 30
+        && data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 40
+        && data.answers is map && data.answers.size() <= 25
+        && data.status is string && data.status in ['confirmed', 'waitlisted', 'cancelled']
+        && data.sheetSynced is bool
+        && (!('sheetSyncedAt' in data) || (data.sheetSyncedAt is string && data.sheetSyncedAt.size() <= 40))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTeamMember(data) {
+      return data.keys().hasAll([
+          'name', 'post', 'wing', 'department', 'order', 'initials', 'accentTone', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'post', 'wing', 'department', 'year', 'bio',
+          'order', 'initials', 'accentTone', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.post is string && data.post.size() >= 2 && data.post.size() <= 100
+        && data.wing is string && data.wing in ['Faculty Leadership', 'Executive Council', 'Secretariat & Operations', 'Committee Heads']
+        && data.department is string && data.department.size() >= 2 && data.department.size() <= 100
+        && (!('year' in data) || (data.year is string && data.year.size() <= 40))
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 360))
+        && data.order is number && data.order >= 0 && data.order <= 500
+        && data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 4
+        && data.accentTone is string && data.accentTone in ['navy', 'gold', 'slate', 'forest']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'name', 'role', 'createdAt'])
+        && isValidEmail(data.email)
+        && (!('name' in data) || (data.name is string && data.name.size() <= 100))
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Public SRC Events
+    match /events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if resource.data.status in ['upcoming', 'past'];
+
+      allow create: if isAdmin()
+        && isValidId(eventId)
+        && isValidEvent(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(eventId)
+        && isValidEvent(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'status', 'date', 'time', 'venue',
+          'summary', 'description', 'coverImage', 'highlights',
+          'attendeesCount', 'featured', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(eventId);
+
+      // Custom Registration Forms under a particular Event
+      match /forms/{formId} {
+        allow get: if isValidId(eventId) && isValidId(formId);
+        allow list: if resource.data.eventId == eventId;
+
+        allow create: if isAdmin()
+          && isValidId(eventId)
+          && isValidId(formId)
+          && isValidRegistrationForm(incoming(), eventId)
+          && incoming().createdBy == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/events/$(eventId));
+
+        allow update: if isAdmin()
+          && isValidId(eventId)
+          && isValidId(formId)
+          && isValidRegistrationForm(incoming(), eventId)
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'formType', 'description', 'isOpen', 'deadline',
+            'maxCapacity', 'fields', 'googleSheetId', 'googleSheetName',
+            'googleSheetUrl', 'appsScriptWebhookUrl', 'updatedAt'
+          ]);
+
+        allow delete: if isAdmin() && isValidId(eventId) && isValidId(formId);
+
+        // Student Registration Submissions (PII Strictly Isolated to Admins)
+        match /registrations/{registrationId} {
+          allow get: if isAdmin() && isValidId(eventId) && isValidId(formId) && isValidId(registrationId);
+          allow list: if isAdmin() && resource.data.eventId == eventId && resource.data.formId == formId;
+
+          // Public student registration submission into an existing, open form
+          allow create: if isValidId(eventId)
+            && isValidId(formId)
+            && isValidId(registrationId)
+            && isValidRegistration(incoming(), eventId, formId)
+            && incoming().status == 'confirmed'
+            && incoming().sheetSynced == false
+            && incoming().createdAt == request.time
+            && exists(/databases/$(database)/documents/events/$(eventId))
+            && exists(/databases/$(database)/documents/events/$(eventId)/forms/$(formId))
+            && get(/databases/$(database)/documents/events/$(eventId)/forms/$(formId)).data.isOpen == true;
+
+          // Admin action-based updates (marking Google Sheet sync status or registration status)
+          allow update: if isAdmin()
+            && isValidId(eventId)
+            && isValidId(formId)
+            && isValidId(registrationId)
+            && isValidRegistration(incoming(), eventId, formId)
+            && incoming().eventId == existing().eventId
+            && incoming().formId == existing().formId
+            && incoming().createdAt == existing().createdAt
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['sheetSynced', 'sheetSyncedAt']) ||
+              incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            );
+
+          allow delete: if isAdmin() && isValidId(eventId) && isValidId(formId) && isValidId(registrationId);
+        }
+      }
+    }
+
+    // Public SRC Council Team Directory
+    match /team/{memberId} {
+      allow get: if isValidId(memberId);
+      allow list: if resource.data.wing in ['Faculty Leadership', 'Executive Council', 'Secretariat & Operations', 'Committee Heads'];
+
+      allow create: if isAdmin()
+        && isValidId(memberId)
+        && isValidTeamMember(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(memberId)
+        && isValidTeamMember(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'post', 'wing', 'department', 'year', 'bio',
+          'order', 'initials', 'accentTone', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(memberId);
+    }
+
+    // Admin Registry
+    match /admins/{uid} {
+      allow get: if isAdmin() && isValidId(uid);
+      allow list: if isAdmin() && resource.data.role == 'admin';
+
+      allow create: if isAdmin()
+        && isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email']);
+
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Event": {
+      "title": "SRC Event",
+      "description": "An upcoming or past campus event organized by the JIT Students' Representative Council.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Technical", "Cultural", "Sports", "Parliamentary", "Literary", "Social Welfare"],
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "past"],
+          "maxLength": 20
+        },
+        "date": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "time": { "type": "string", "maxLength": 50 },
+        "venue": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3500 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "highlights": { "type": "array", "description": "Up to 8 concise event highlights or outcomes" },
+        "attendeesCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "status", "date", "venue", "summary", "description", "featured", "createdBy", "createdAt", "updatedAt"]
+    },
+    "RegistrationForm": {
+      "title": "Event Registration Form",
+      "description": "A customizable registration form attached under a particular SRC event, optionally linked to a Google Sheet.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "formType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "isOpen": { "type": "boolean" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "maxCapacity": { "type": "number" },
+        "fields": { "type": "array", "description": "Up to 25 custom form field definitions" },
+        "googleSheetId": { "type": "string", "maxLength": 120 },
+        "googleSheetName": { "type": "string", "maxLength": 120 },
+        "googleSheetUrl": { "type": "string", "maxLength": 320 },
+        "appsScriptWebhookUrl": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "title", "formType", "isOpen", "fields", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Student Event Registration",
+      "description": "A student submission for a specific registration form under an SRC event. Contains PII readable only by admins.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "formId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "formTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "year": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "answers": { "type": "object" },
+        "status": { "type": "string", "enum": ["confirmed", "waitlisted", "cancelled"], "maxLength": 20 },
+        "sheetSynced": { "type": "boolean" },
+        "sheetSyncedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "formId", "formTitle", "studentName", "email", "phone", "department", "year", "rollNumber", "answers", "status", "sheetSynced", "createdAt"]
+    },
+    "TeamMember": {
+      "title": "SRC Council Member",
+      "description": "An official member of the JIT Students' Representative Council or Office of the Dean Student Affairs.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "post": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "wing": {
+          "type": "string",
+          "enum": ["Faculty Leadership", "Executive Council", "Secretariat & Operations", "Committee Heads"],
+          "maxLength": 50
+        },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "year": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 360 },
+        "order": { "type": "number" },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "accentTone": { "type": "string", "enum": ["navy", "gold", "slate", "forest"], "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "post", "wing", "department", "order", "initials", "accentTone", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "SRC Admin User",
+      "description": "Authorized JIT SRC administrator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin"], "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Public SRC upcoming and past events managed by admins."
+    },
+    "/events/{eventId}/forms/{formId}": {
+      "schema": { "$ref": "#/entities/RegistrationForm" },
+      "description": "Custom registration forms attached to an event, with optional Google Sheets linkage."
+    },
+    "/events/{eventId}/forms/{formId}/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Student submissions for a specific registration form (PII restricted to admins)."
+    },
+    "/team/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Public directory of JIT SRC team members and posts."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry."
+    }
+  }
+}
