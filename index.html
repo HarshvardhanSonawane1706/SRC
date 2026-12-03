@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>JIT SRC — Students’ Representative Council | Jhulelal Institute of Technology, Nagpur</title>
     <meta
       name="description"
@@ -15,14 +15,26 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/SRC_logo_without_tagline_a4828684.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/SRC_logo_without_tagline_a4828684.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jit-src-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAFAF8] text-[#171C26] antialiased selection:bg-[#1B3A6B]/15 selection:text-[#1B3A6B]">
+  <body class="bg-[#FAFAF8] text-[#171C26] dark:bg-[#0A0F1A] dark:text-slate-100 antialiased overflow-x-clip selection:bg-[#1B3A6B]/15 selection:text-[#1B3A6B] dark:selection:bg-[#4F8BFF]/25 dark:selection:text-sky-200 transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

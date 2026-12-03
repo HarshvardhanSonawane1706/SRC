@@ -855,6 +855,18 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   );
   const pendingSyncCount = registrations.filter((r) => !r.sheetSynced).length;
 
+  const inputCls =
+    'w-full min-h-[42px] px-3.5 py-2 text-sm bg-white dark:bg-[#0D1424] text-[#171C26] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-[#1B3A6B] dark:focus:border-[#C9A227] transition-colors';
+  const inputSmCls =
+    'w-full min-h-[38px] px-3 py-1.5 text-xs bg-white dark:bg-[#0D1424] text-[#171C26] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-[#1B3A6B] dark:focus:border-[#C9A227] transition-colors';
+  const labelCls = 'block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1';
+  const cardCls =
+    'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl';
+  const btnSecondaryCls =
+    'inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer';
+  const btnPrimaryCls =
+    'inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-xs font-semibold text-white bg-[#1B3A6B] dark:bg-[#C9A227] dark:text-[#0A0F1A] rounded-lg hover:bg-[#132B52] dark:hover:bg-[#E2BC45] disabled:opacity-50 transition-colors cursor-pointer';
+
   return (
     <AnimatePresence>
       <div
@@ -863,7 +875,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
         aria-label="JIT SRC Admin Portal"
         className={
           embedded
-            ? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10'
+            ? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10'
             : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5'
         }
       >
@@ -873,7 +885,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#0F172A]/50 backdrop-blur-xs"
+            className="absolute inset-0 bg-[#0F172A]/60 backdrop-blur-xs"
           />
         )}
 
@@ -884,32 +896,32 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className={
             embedded
-              ? 'relative w-full min-h-[78vh] bg-[#FAFAF8] border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col'
-              : 'relative z-10 w-full max-w-6xl h-[90vh] bg-[#FAFAF8] border border-slate-200 rounded-xl shadow-2xl overflow-hidden flex flex-col'
+              ? 'relative w-full min-h-[76vh] bg-[#FAFAF8] dark:bg-[#0A0F1A] border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden flex flex-col'
+              : 'relative z-10 w-full max-w-6xl h-[90vh] bg-[#FAFAF8] dark:bg-[#0A0F1A] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl overflow-hidden flex flex-col'
           }
         >
           {/* Top Bar */}
-          <div className="px-6 py-4 bg-white border-b border-slate-200 flex items-center justify-between gap-4">
+          <div className="px-4 sm:px-6 py-4 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-[#1B3A6B] text-white flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-[#1B3A6B] dark:bg-[#C9A227]/15 border border-transparent dark:border-[#C9A227]/30 text-white dark:text-[#E2BC45] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h1 className="font-serif text-lg sm:text-xl font-semibold text-[#171C26] truncate">
+                <h1 className="font-serif text-base sm:text-xl font-semibold text-[#171C26] dark:text-slate-50 truncate">
                   JIT SRC Administration Console
                 </h1>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                   Manage events, multi-track registration forms, Google Sheets sync, and council posts
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {adminUser && (
                 <button
                   type="button"
                   onClick={() => void signOutAdmin()}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={btnSecondaryCls}
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Sign Out</span>
@@ -919,7 +931,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+                  className={`${btnSecondaryCls} whitespace-nowrap`}
                 >
                   Back to Home
                 </button>
@@ -928,7 +940,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Close Admin Portal"
-                  className="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -938,12 +950,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
           {/* Auth Gate or Workspace */}
           {!adminUser ? (
-            <div className="flex-1 flex items-center justify-center p-8">
-              <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl p-8 text-center space-y-5">
-                <h3 className="font-serif text-2xl font-medium text-[#171C26]">
+            <div className="flex-1 flex items-center justify-center p-5 sm:p-8">
+              <div className={`max-w-md w-full ${cardCls} p-6 sm:p-8 text-center space-y-5`}>
+                <h3 className="font-serif text-2xl font-medium text-[#171C26] dark:text-slate-50">
                   Council Admin Sign-In
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   Sign in with your verified Google administrator account to publish
                   SRC events, attach custom registration forms, and connect Google Sheets.
                 </p>
@@ -954,35 +966,35 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     disabled={authBusy}
                   />
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400 break-all">
                   Authorized administrator account: {BOOTSTRAPPED_ADMIN_EMAIL}
                 </p>
                 {statusNotice && (
-                  <div className="text-xs bg-red-50 border border-red-200 text-red-800 rounded-lg p-3">
+                  <div className="text-xs bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-red-800 dark:text-red-200 rounded-lg p-3">
                     {statusNotice.text}
                   </div>
                 )}
               </div>
             </div>
           ) : checkingAuth ? (
-            <div className="flex-1 flex items-center justify-center">
-              <Loader2 className="w-6 h-6 animate-spin text-[#1B3A6B]" />
+            <div className="flex-1 flex items-center justify-center py-16">
+              <Loader2 className="w-6 h-6 animate-spin text-[#1B3A6B] dark:text-[#C9A227]" />
             </div>
           ) : !isAuthorizedAdmin ? (
-            <div className="flex-1 flex items-center justify-center p-8">
-              <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl p-8 text-center space-y-4">
-                <h3 className="font-serif text-xl font-medium text-[#171C26]">
+            <div className="flex-1 flex items-center justify-center p-5 sm:p-8">
+              <div className={`max-w-md w-full ${cardCls} p-6 sm:p-8 text-center space-y-4`}>
+                <h3 className="font-serif text-xl font-medium text-[#171C26] dark:text-slate-50">
                   Administrator Access Required
                 </h3>
-                <p className="text-sm text-slate-600">
-                  Signed in as <strong>{adminUser.email}</strong>, which is not
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  Signed in as <strong className="text-[#171C26] dark:text-slate-100">{adminUser.email}</strong>, which is not
                   listed as a JIT SRC administrator. Please sign in with{' '}
-                  <strong>{BOOTSTRAPPED_ADMIN_EMAIL}</strong>.
+                  <strong className="text-[#171C26] dark:text-slate-100">{BOOTSTRAPPED_ADMIN_EMAIL}</strong>.
                 </p>
                 <button
                   type="button"
                   onClick={() => void signOutAdmin()}
-                  className="px-4 py-2 text-sm font-medium text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] cursor-pointer"
+                  className={btnPrimaryCls}
                 >
                   Switch Account
                 </button>
@@ -991,10 +1003,10 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
           ) : (
             <div className="flex-1 flex flex-col overflow-hidden">
               {/* Sub-Navigation & Google Sheets Status Strip */}
-              <div className="px-6 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div className="px-4 sm:px-6 py-3 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <div
                   role="tablist"
-                  className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                  className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0D1424] border border-transparent dark:border-slate-800 rounded-lg overflow-x-auto no-scrollbar max-w-full"
                 >
                   {(
                     [
@@ -1012,10 +1024,10 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         setActiveTab(tab.id);
                         setStatusNotice(null);
                       }}
-                      className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         activeTab === tab.id
-                          ? 'bg-white text-[#171C26] shadow-xs'
-                          : 'text-slate-600 hover:text-[#171C26]'
+                          ? 'bg-white dark:bg-[#1E293B] text-[#171C26] dark:text-slate-50 shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-[#171C26] dark:hover:text-slate-200'
                       }`}
                     >
                       {tab.label}
@@ -1026,15 +1038,15 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                 {/* Google Sheets Connection Control */}
                 <div className="flex items-center gap-3">
                   {sheetsConnected ? (
-                    <div className="flex items-center gap-2.5 text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800">
-                        <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800 dark:text-emerald-300">
+                        <FileSpreadsheet className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                         Google Sheets Connected{sheetsEmail ? ` (${sheetsEmail})` : ''}
                       </span>
                       <button
                         type="button"
                         onClick={() => void handleDisconnectSheets()}
-                        className="text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                        className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
                       >
                         Disconnect
                       </button>
@@ -1050,11 +1062,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
               </div>
 
               {/* Notice & Seed Banner */}
-              <div className="px-6 pt-4 space-y-3">
+              <div className="px-4 sm:px-6 pt-4 space-y-3">
                 {!isLiveDb && (
-                  <div className="bg-[#EEF2F8] border border-[#1B3A6B]/20 rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-start gap-2.5 text-xs text-[#171C26]">
-                      <Database className="w-4 h-4 text-[#1B3A6B] shrink-0 mt-0.5" />
+                  <div className="bg-[#EEF2F8] dark:bg-[#1B3A6B]/25 border border-[#1B3A6B]/20 dark:border-[#3B6CB7]/35 rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5 text-xs text-[#171C26] dark:text-slate-200">
+                      <Database className="w-4 h-4 text-[#1B3A6B] dark:text-[#E2BC45] shrink-0 mt-0.5" />
                       <div>
                         <strong className="font-semibold">
                           Initialize Live Firestore Database:
@@ -1068,7 +1080,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       type="button"
                       disabled={seeding}
                       onClick={() => void handleSeedDatabase()}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`${btnPrimaryCls} whitespace-nowrap shrink-0`}
                     >
                       {seeding && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Initialize Database</span>
@@ -1080,8 +1092,8 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   <div
                     className={`rounded-lg px-4 py-2.5 text-xs flex items-center justify-between gap-3 border ${
                       statusNotice.type === 'success'
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                        : 'bg-red-50 border-red-200 text-red-900'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                        : 'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-900/70 text-red-900 dark:text-red-200'
                     }`}
                   >
                     <span>{statusNotice.text}</span>
@@ -1089,7 +1101,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       type="button"
                       onClick={() => setStatusNotice(null)}
                       aria-label="Dismiss notice"
-                      className="text-current opacity-60 hover:opacity-100 cursor-pointer"
+                      className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 p-1"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1099,24 +1111,24 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
               {/* TAB 1: EVENTS & MULTI-FORM BUILDER */}
               {activeTab === 'events' && (
-                <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 p-6 pt-4">
+                <div className="flex-1 lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 p-4 sm:p-6 pt-4">
                   {/* Left Rail: Events List */}
-                  <div className="lg:col-span-4 lg:pr-5 border-b lg:border-b-0 lg:border-r border-slate-200 pb-4 lg:pb-0 flex flex-col overflow-hidden">
+                  <div className="lg:col-span-4 lg:pr-5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 pb-5 lg:pb-0 flex flex-col lg:overflow-hidden">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         All SRC Events ({events.length})
                       </h3>
                       <button
                         type="button"
                         onClick={openCreateEvent}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] cursor-pointer"
+                        className={`${btnPrimaryCls} min-h-[34px] px-3 py-1.5`}
                       >
                         <Plus className="w-3.5 h-3.5" />
                         New Event
                       </button>
                     </div>
 
-                    <div className="overflow-y-auto space-y-2 pr-1 flex-1">
+                    <div className="max-h-72 lg:max-h-none overflow-y-auto space-y-2 pr-1 flex-1">
                       {events.map((ev) => {
                         const isSelected = ev.id === selectedEventId;
                         const formCount = (formsByEvent[ev.id] || []).length;
@@ -1131,22 +1143,22 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             }}
                             className={`w-full text-left p-3.5 rounded-lg border transition-all cursor-pointer ${
                               isSelected
-                                ? 'bg-white border-[#1B3A6B] shadow-xs'
-                                : 'bg-white/60 border-slate-200/80 hover:bg-white hover:border-slate-300'
+                                ? 'bg-white dark:bg-[#162033] border-[#1B3A6B] dark:border-[#C9A227] shadow-xs'
+                                : 'bg-white/60 dark:bg-[#111827]/70 border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#162033] hover:border-slate-300 dark:hover:border-slate-700'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
-                              <span className="font-medium text-[#9A6B16]">
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                              <span className="font-medium text-[#9A6B16] dark:text-[#E2BC45]">
                                 {ev.category}
                               </span>
                               <span className="font-mono tabular-nums">
                                 {ev.status === 'upcoming' ? 'Upcoming' : 'Past'} · {ev.date}
                               </span>
                             </div>
-                            <div className="text-sm font-medium text-[#171C26] leading-snug line-clamp-2">
+                            <div className="text-sm font-medium text-[#171C26] dark:text-slate-100 leading-snug line-clamp-2">
                               {ev.title}
                             </div>
-                            <div className="text-[11px] text-slate-500 mt-1.5">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
                               {formCount} registration {formCount === 1 ? 'form' : 'forms'}
                             </div>
                           </button>
@@ -1156,20 +1168,20 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   </div>
 
                   {/* Right Workspace: Event Editor, Form Builder, or Selected Event Details */}
-                  <div className="lg:col-span-8 lg:pl-6 overflow-y-auto pt-4 lg:pt-0">
+                  <div className="lg:col-span-8 lg:pl-6 lg:overflow-y-auto pt-5 lg:pt-0">
                     {showEventEditor ? (
                       <form
                         onSubmit={handleSaveEvent}
-                        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+                        className={`${cardCls} p-5 sm:p-6 space-y-4`}
                       >
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                          <h3 className="font-serif text-xl font-medium text-[#171C26]">
+                        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                          <h3 className="font-serif text-xl font-medium text-[#171C26] dark:text-slate-50">
                             {editingEventId ? 'Edit Event' : 'Create New SRC Event'}
                           </h3>
                           <button
                             type="button"
                             onClick={() => setShowEventEditor(false)}
-                            className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                            className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1177,9 +1189,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Event Title *
-                            </label>
+                            <label className={labelCls}>Event Title *</label>
                             <input
                               type="text"
                               required
@@ -1190,14 +1200,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 setEventDraft((p) => ({ ...p, title: e.target.value }))
                               }
                               placeholder="e.g., Shikhar Annual Technical Symposium 2026"
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Category *
-                            </label>
+                            <label className={labelCls}>Category *</label>
                             <select
                               value={eventDraft.category}
                               onChange={(e) =>
@@ -1206,7 +1214,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   category: e.target.value as EventCategory,
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             >
                               {EVENT_CATEGORIES.map((c) => (
                                 <option key={c} value={c}>
@@ -1217,9 +1225,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Timeline Status *
-                            </label>
+                            <label className={labelCls}>Timeline Status *</label>
                             <select
                               value={eventDraft.status}
                               onChange={(e) =>
@@ -1228,7 +1234,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   status: e.target.value as EventStatus,
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             >
                               <option value="upcoming">Upcoming Event</option>
                               <option value="past">Past Event (Archive)</option>
@@ -1236,9 +1242,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Date *
-                            </label>
+                            <label className={labelCls}>Date *</label>
                             <input
                               type="date"
                               required
@@ -1246,14 +1250,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               onChange={(e) =>
                                 setEventDraft((p) => ({ ...p, date: e.target.value }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Time Schedule
-                            </label>
+                            <label className={labelCls}>Time Schedule</label>
                             <input
                               type="text"
                               maxLength={50}
@@ -1262,14 +1264,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 setEventDraft((p) => ({ ...p, time: e.target.value }))
                               }
                               placeholder="09:30 AM – 05:00 PM"
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Venue *
-                            </label>
+                            <label className={labelCls}>Venue *</label>
                             <input
                               type="text"
                               required
@@ -1278,14 +1278,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               onChange={(e) =>
                                 setEventDraft((p) => ({ ...p, venue: e.target.value }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Cover Photograph Preset
-                            </label>
+                            <label className={labelCls}>Cover Photograph Preset</label>
                             <select
                               value={eventDraft.coverImage}
                               onChange={(e) =>
@@ -1294,7 +1292,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   coverImage: e.target.value,
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             >
                               {COVER_IMAGE_PRESETS.map((preset) => (
                                 <option key={preset.url} value={preset.url}>
@@ -1305,9 +1303,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Expected / Recorded Attendees
-                            </label>
+                            <label className={labelCls}>Expected / Recorded Attendees</label>
                             <input
                               type="number"
                               min={0}
@@ -1319,14 +1315,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   attendeesCount: Number(e.target.value),
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Short Summary (Card Teaser) *
-                            </label>
+                            <label className={labelCls}>Short Summary (Card Teaser) *</label>
                             <textarea
                               required
                               minLength={10}
@@ -1336,14 +1330,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               onChange={(e) =>
                                 setEventDraft((p) => ({ ...p, summary: e.target.value }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Full Event Description *
-                            </label>
+                            <label className={labelCls}>Full Event Description *</label>
                             <textarea
                               required
                               minLength={10}
@@ -1356,12 +1348,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   description: e.target.value,
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
+                            <label className={labelCls}>
                               Key Highlights (one per line, max 8)
                             </label>
                             <textarea
@@ -1374,12 +1366,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 }))
                               }
                               placeholder="Key track or achieved outcome..."
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={eventDraft.featured}
@@ -1389,25 +1381,25 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     featured: e.target.checked,
                                   }))
                                 }
-                                className="rounded border-slate-300 text-[#1B3A6B]"
+                                className="rounded border-slate-300 dark:border-slate-600 text-[#1B3A6B] dark:text-[#C9A227]"
                               />
                               Feature this event prominently
                             </label>
                           </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+                        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                           <button
                             type="button"
                             onClick={() => setShowEventEditor(false)}
-                            className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                           >
                             Cancel
                           </button>
                           <button
                             type="submit"
                             disabled={savingEvent}
-                            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-60 cursor-pointer"
+                            className={btnPrimaryCls}
                           >
                             {savingEvent && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                             <span>{editingEventId ? 'Save Changes' : 'Publish Event'}</span>
@@ -1417,14 +1409,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     ) : showFormEditor && selectedEvent ? (
                       <form
                         onSubmit={handleSaveForm}
-                        className="bg-white border border-slate-200 rounded-xl p-6 space-y-6"
+                        className={`${cardCls} p-5 sm:p-6 space-y-6`}
                       >
-                        <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+                        <div className="flex items-start justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                           <div>
-                            <p className="text-xs text-[#9A6B16] font-medium">
+                            <p className="text-xs text-[#9A6B16] dark:text-[#E2BC45] font-medium">
                               Under Event: {selectedEvent.title}
                             </p>
-                            <h3 className="font-serif text-xl font-medium text-[#171C26]">
+                            <h3 className="font-serif text-xl font-medium text-[#171C26] dark:text-slate-50">
                               {editingFormId
                                 ? 'Edit Registration Form'
                                 : 'Add New Registration Form'}
@@ -1433,7 +1425,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowFormEditor(false)}
-                            className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                            className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1442,9 +1434,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         {/* Core Form Config */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Form Title *
-                            </label>
+                            <label className={labelCls}>Form Title *</label>
                             <input
                               type="text"
                               required
@@ -1455,14 +1445,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 setFormDraft((p) => ({ ...p, title: e.target.value }))
                               }
                               placeholder="e.g., Hackathon Team Entry / Volunteer Form"
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Form Kind / Track Type *
-                            </label>
+                            <label className={labelCls}>Form Kind / Track Type *</label>
                             <input
                               type="text"
                               required
@@ -1476,7 +1464,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 }))
                               }
                               placeholder="Participant, Volunteer, Workshop, Sponsor..."
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                             <datalist id="form-type-options">
                               {FORM_TYPE_SUGGESTIONS.map((s) => (
@@ -1486,9 +1474,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Instructions / Description
-                            </label>
+                            <label className={labelCls}>Instructions / Description</label>
                             <textarea
                               rows={2}
                               maxLength={600}
@@ -1500,14 +1486,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 }))
                               }
                               placeholder="Explain eligibility, team size, or requirements for this form..."
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Registration Deadline
-                            </label>
+                            <label className={labelCls}>Registration Deadline</label>
                             <input
                               type="date"
                               value={formDraft.deadline}
@@ -1517,14 +1501,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   deadline: e.target.value,
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-medium text-slate-700 mb-1">
-                              Max Capacity (0 = Unlimited)
-                            </label>
+                            <label className={labelCls}>Max Capacity (0 = Unlimited)</label>
                             <input
                               type="number"
                               min={0}
@@ -1536,12 +1518,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   maxCapacity: Number(e.target.value),
                                 }))
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={inputCls}
                             />
                           </div>
 
                           <div className="sm:col-span-2">
-                            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={formDraft.isOpen}
@@ -1551,7 +1533,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     isOpen: e.target.checked,
                                   }))
                                 }
-                                className="rounded border-slate-300 text-[#1B3A6B]"
+                                className="rounded border-slate-300 dark:border-slate-600 text-[#1B3A6B] dark:text-[#C9A227]"
                               />
                               Accepting student registrations (Form Open)
                             </label>
@@ -1559,20 +1541,20 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         </div>
 
                         {/* Dynamic Custom Fields Builder */}
-                        <div className="pt-4 border-t border-slate-200 space-y-3">
-                          <div className="flex items-center justify-between">
+                        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <h4 className="text-sm font-semibold text-[#171C26]">
+                              <h4 className="text-sm font-semibold text-[#171C26] dark:text-slate-100">
                                 Custom Form Fields
                               </h4>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Standard student info (Name, Email, Phone, Department, Year, Roll No.) is included automatically. Add any extra questions below.
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={addCustomField}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1B3A6B] bg-[#EEF2F8] rounded-lg hover:bg-[#E1E8F3] whitespace-nowrap cursor-pointer"
+                              className="inline-flex items-center gap-1 min-h-[34px] px-3 py-1.5 text-xs font-medium text-[#1B3A6B] dark:text-[#E2BC45] bg-[#EEF2F8] dark:bg-[#1B3A6B]/30 border border-transparent dark:border-[#3B6CB7]/30 rounded-lg hover:bg-[#E1E8F3] dark:hover:bg-[#1B3A6B]/50 whitespace-nowrap cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" />
                               Add Field
@@ -1583,7 +1565,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             {formDraft.fields.map((field, idx) => (
                               <div
                                 key={field.id}
-                                className="bg-[#FAFAF8] border border-slate-200 rounded-lg p-3.5 space-y-3"
+                                className="bg-[#FAFAF8] dark:bg-[#0A0F1A] border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 space-y-3"
                               >
                                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                                   <div className="sm:col-span-5">
@@ -1598,7 +1580,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                           label: e.target.value,
                                         })
                                       }
-                                      className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1B3A6B]"
+                                      className={inputSmCls}
                                     />
                                   </div>
                                   <div className="sm:col-span-3">
@@ -1609,7 +1591,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                           type: e.target.value as FormFieldType,
                                         })
                                       }
-                                      className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1B3A6B]"
+                                      className={inputSmCls}
                                     >
                                       <option value="text">Short Text</option>
                                       <option value="textarea">Long Text</option>
@@ -1621,7 +1603,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     </select>
                                   </div>
                                   <div className="sm:col-span-2">
-                                    <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                    <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
                                       <input
                                         type="checkbox"
                                         checked={field.required}
@@ -1630,7 +1612,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                             required: e.target.checked,
                                           })
                                         }
-                                        className="rounded border-slate-300 text-[#1B3A6B]"
+                                        className="rounded border-slate-300 dark:border-slate-600 text-[#1B3A6B] dark:text-[#C9A227]"
                                       />
                                       Required
                                     </label>
@@ -1640,7 +1622,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       type="button"
                                       onClick={() => moveCustomField(idx, -1)}
                                       aria-label="Move field up"
-                                      className="p-1 text-slate-500 hover:text-slate-900 cursor-pointer"
+                                      className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                                     >
                                       <ChevronUp className="w-4 h-4" />
                                     </button>
@@ -1648,7 +1630,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       type="button"
                                       onClick={() => moveCustomField(idx, 1)}
                                       aria-label="Move field down"
-                                      className="p-1 text-slate-500 hover:text-slate-900 cursor-pointer"
+                                      className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                                     >
                                       <ChevronDown className="w-4 h-4" />
                                     </button>
@@ -1656,7 +1638,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       type="button"
                                       onClick={() => removeCustomField(idx)}
                                       aria-label="Remove field"
-                                      className="p-1 text-red-600 hover:text-red-800 cursor-pointer"
+                                      className="p-1.5 text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 cursor-pointer"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -1673,7 +1655,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                         options: e.target.value.split(','),
                                       })
                                     }
-                                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1B3A6B]"
+                                    className={inputSmCls}
                                   />
                                 ) : field.type !== 'checkbox' ? (
                                   <input
@@ -1685,7 +1667,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                         placeholder: e.target.value,
                                       })
                                     }
-                                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1B3A6B]"
+                                    className={inputSmCls}
                                   />
                                 ) : null}
                               </div>
@@ -1694,14 +1676,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         </div>
 
                         {/* Google Sheets Linkage Panel */}
-                        <div className="pt-4 border-t border-slate-200 space-y-3">
+                        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <h4 className="text-sm font-semibold text-[#171C26] flex items-center gap-2">
-                                <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+                              <h4 className="text-sm font-semibold text-[#171C26] dark:text-slate-100 flex items-center gap-2">
+                                <FileSpreadsheet className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                                 Google Sheets Linkage
                               </h4>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Create a brand new Google Sheet with matching columns or link an existing spreadsheet.
                               </p>
                             </div>
@@ -1709,7 +1691,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               <button
                                 type="button"
                                 onClick={requestCreateGoogleSheetForForm}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 cursor-pointer"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 Create New Google Sheet
@@ -1728,22 +1710,22 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               value={sheetLinkInput}
                               onChange={(e) => setSheetLinkInput(e.target.value)}
                               placeholder="Or paste an existing Google Sheets URL or Spreadsheet ID"
-                              className="flex-1 px-3.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B3A6B]"
+                              className={`flex-1 ${inputSmCls}`}
                             />
                             <button
                               type="button"
                               disabled={sheetsBusy}
                               onClick={() => void handleInspectExistingSheet()}
-                              className="px-4 py-2 text-xs font-medium text-[#171C26] bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200/70 whitespace-nowrap cursor-pointer"
+                              className={`${btnSecondaryCls} whitespace-nowrap`}
                             >
                               {sheetsBusy ? 'Checking...' : 'Verify & Load Tabs'}
                             </button>
                           </div>
 
                           {formDraft.googleSheetId && (
-                            <div className="bg-emerald-50/60 border border-emerald-200 rounded-lg p-3.5 space-y-2.5 text-xs">
+                            <div className="bg-emerald-50/60 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 rounded-lg p-3.5 space-y-2.5 text-xs">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-mono text-emerald-900">
+                                <span className="font-mono text-emerald-900 dark:text-emerald-200 break-all">
                                   Sheet ID: {formDraft.googleSheetId}
                                 </span>
                                 {formDraft.googleSheetUrl && (
@@ -1751,15 +1733,15 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     href={formDraft.googleSheetUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline"
+                                    className="inline-flex items-center gap-1 font-medium text-emerald-800 dark:text-emerald-300 hover:underline"
                                   >
                                     Open in Google Sheets
                                     <ExternalLink className="w-3.5 h-3.5" />
                                   </a>
                                 )}
                               </div>
-                              <div className="flex items-center gap-2">
-                                <label className="text-slate-600 whitespace-nowrap">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <label className="text-slate-600 dark:text-slate-300 whitespace-nowrap">
                                   Target Sheet Tab:
                                 </label>
                                 {availableTabs.length > 0 ? (
@@ -1771,7 +1753,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                         googleSheetName: e.target.value,
                                       }))
                                     }
-                                    className="px-2.5 py-1 bg-white border border-emerald-200 rounded text-xs"
+                                    className="px-2.5 py-1.5 bg-white dark:bg-[#0D1424] text-[#171C26] dark:text-slate-100 border border-emerald-200 dark:border-emerald-800 rounded text-xs"
                                   >
                                     {availableTabs.map((tab) => (
                                       <option key={tab} value={tab}>
@@ -1790,7 +1772,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       }))
                                     }
                                     placeholder="Tab name"
-                                    className="px-2.5 py-1 bg-white border border-emerald-200 rounded text-xs"
+                                    className="px-2.5 py-1.5 bg-white dark:bg-[#0D1424] text-[#171C26] dark:text-slate-100 border border-emerald-200 dark:border-emerald-800 rounded text-xs"
                                   />
                                 )}
                               </div>
@@ -1802,14 +1784,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setShowWebhookSnippet((v) => !v)}
-                              className="text-xs text-[#1B3A6B] hover:underline cursor-pointer"
+                              className="text-xs text-[#1B3A6B] dark:text-[#E2BC45] hover:underline cursor-pointer text-left"
                             >
                               {showWebhookSnippet
                                 ? 'Hide optional live Apps Script webhook setup'
                                 : 'Optional: Auto-push student entries via Google Apps Script Webhook'}
                             </button>
                             {showWebhookSnippet && (
-                              <div className="mt-2.5 bg-[#FAFAF8] border border-slate-200 rounded-lg p-3.5 space-y-2.5">
+                              <div className="mt-2.5 bg-[#FAFAF8] dark:bg-[#0A0F1A] border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 space-y-2.5">
                                 <input
                                   type="url"
                                   value={formDraft.appsScriptWebhookUrl}
@@ -1820,9 +1802,9 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     }))
                                   }
                                   placeholder="https://script.google.com/macros/s/.../exec"
-                                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md"
+                                  className={inputSmCls}
                                 />
-                                <div className="flex items-center justify-between text-[11px] text-slate-500">
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                                   <span>
                                     Paste into Extensions → Apps Script in your Sheet, deploy as Web App (Anyone):
                                   </span>
@@ -1835,7 +1817,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       setCopiedSnippet(true);
                                       setTimeout(() => setCopiedSnippet(false), 1800);
                                     }}
-                                    className="inline-flex items-center gap-1 text-[#1B3A6B] font-medium cursor-pointer"
+                                    className="inline-flex items-center gap-1 text-[#1B3A6B] dark:text-[#E2BC45] font-medium cursor-pointer"
                                   >
                                     {copiedSnippet ? (
                                       <Check className="w-3.5 h-3.5" />
@@ -1845,7 +1827,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     {copiedSnippet ? 'Copied' : 'Copy Script'}
                                   </button>
                                 </div>
-                                <pre className="text-[11px] font-mono bg-white border border-slate-200 rounded p-2.5 overflow-x-auto text-slate-700">
+                                <pre className="text-[11px] font-mono bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 rounded p-2.5 overflow-x-auto text-slate-700 dark:text-slate-300">
                                   {APPS_SCRIPT_TEMPLATE}
                                 </pre>
                               </div>
@@ -1853,18 +1835,18 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                           <button
                             type="button"
                             onClick={() => setShowFormEditor(false)}
-                            className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                           >
                             Cancel
                           </button>
                           <button
                             type="submit"
                             disabled={savingForm}
-                            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-60 cursor-pointer"
+                            className={btnPrimaryCls}
                           >
                             {savingForm && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                             <span>
@@ -1878,11 +1860,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     ) : selectedEvent ? (
                       <div className="space-y-6">
                         {/* Selected Event Header Card */}
-                        <div className="bg-white border border-slate-200 rounded-xl p-6">
+                        <div className={`${cardCls} p-5 sm:p-6`}>
                           <div className="flex flex-wrap items-start justify-between gap-4">
                             <div>
-                              <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
-                                <span className="font-medium text-[#9A6B16]">
+                              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5 flex-wrap">
+                                <span className="font-medium text-[#9A6B16] dark:text-[#E2BC45]">
                                   {selectedEvent.category}
                                 </span>
                                 <span aria-hidden="true">·</span>
@@ -1896,10 +1878,10 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                     : 'Archived Past Event'}
                                 </span>
                               </div>
-                              <h3 className="font-serif text-2xl font-medium text-[#171C26]">
+                              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#171C26] dark:text-slate-50">
                                 {selectedEvent.title}
                               </h3>
-                              <p className="text-sm text-slate-600 mt-1.5">
+                              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">
                                 {selectedEvent.venue}
                               </p>
                             </div>
@@ -1908,7 +1890,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openEditEvent(selectedEvent)}
-                                className="px-3.5 py-2 text-xs font-medium text-[#171C26] bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                                className={btnSecondaryCls}
                               >
                                 Edit Event
                               </button>
@@ -1916,7 +1898,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => requestDeleteEvent(selectedEvent)}
-                                  className="px-3 py-2 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 cursor-pointer"
+                                  className="min-h-[38px] px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 rounded-lg hover:bg-red-100 dark:hover:bg-red-950/80 cursor-pointer"
                                 >
                                   Delete
                                 </button>
@@ -1926,14 +1908,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         </div>
 
                         {/* Attached Registration Forms List */}
-                        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+                        <div className={`${cardCls} p-5 sm:p-6 space-y-4`}>
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                              <h4 className="font-serif text-lg font-medium text-[#171C26]">
+                              <h4 className="font-serif text-lg font-medium text-[#171C26] dark:text-slate-50">
                                 Registration Forms Under This Event (
                                 {selectedEventForms.length})
                               </h4>
-                              <p className="text-xs text-slate-500 mt-0.5">
+                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Add as many registration tracks as needed—e.g. Participant, Team Entry, Volunteer, Workshop, or Audience Pass—each with custom fields and Google Sheets linkage.
                               </p>
                             </div>
@@ -1941,7 +1923,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               type="button"
                               disabled={!isLiveDb}
                               onClick={openCreateForm}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                              className={`${btnPrimaryCls} whitespace-nowrap`}
                             >
                               <Plus className="w-3.5 h-3.5" />
                               Add Registration Form
@@ -1949,13 +1931,13 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
 
                           {!isLiveDb && (
-                            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5">
+                            <p className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-lg px-3.5 py-2.5">
                               Click “Initialize Database” above first to persist new forms and Google Sheets links to Firestore.
                             </p>
                           )}
 
                           {selectedEventForms.length === 0 ? (
-                            <div className="text-center py-8 border border-dashed border-slate-200 rounded-lg text-sm text-slate-500">
+                            <div className="text-center py-8 border border-dashed border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-500 dark:text-slate-400">
                               No registration forms attached to this event yet.
                             </div>
                           ) : (
@@ -1963,11 +1945,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               {selectedEventForms.map((form) => (
                                 <div
                                   key={form.id}
-                                  className="p-4 bg-[#FAFAF8] border border-slate-200/90 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                                  className="p-4 bg-[#FAFAF8] dark:bg-[#0A0F1A] border border-slate-200/90 dark:border-slate-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                                 >
                                   <div className="space-y-1 min-w-0">
-                                    <div className="flex items-center gap-2 text-xs text-slate-500 flex-wrap">
-                                      <span className="font-semibold text-[#1B3A6B]">
+                                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+                                      <span className="font-semibold text-[#1B3A6B] dark:text-[#E2BC45]">
                                         {form.formType}
                                       </span>
                                       <span aria-hidden="true">·</span>
@@ -1982,23 +1964,23 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       {form.googleSheetId && (
                                         <>
                                           <span aria-hidden="true">·</span>
-                                          <span className="text-emerald-700 font-medium">
+                                          <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                                             Google Sheet Linked
                                           </span>
                                         </>
                                       )}
                                     </div>
-                                    <h5 className="text-sm font-semibold text-[#171C26]">
+                                    <h5 className="text-sm font-semibold text-[#171C26] dark:text-slate-100">
                                       {form.title}
                                     </h5>
                                     {form.description && (
-                                      <p className="text-xs text-slate-600 line-clamp-1">
+                                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
                                         {form.description}
                                       </p>
                                     )}
                                   </div>
 
-                                  <div className="flex items-center gap-2 shrink-0">
+                                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                                     <button
                                       type="button"
                                       onClick={() => {
@@ -2006,7 +1988,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                         setRegFormId(form.id);
                                         setActiveTab('registrations');
                                       }}
-                                      className="px-3 py-1.5 text-xs font-medium text-[#1B3A6B] bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                                      className="min-h-[36px] px-3 py-1.5 text-xs font-medium text-[#1B3A6B] dark:text-[#E2BC45] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                                     >
                                       Submissions
                                     </button>
@@ -2014,7 +1996,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       type="button"
                                       disabled={!isLiveDb}
                                       onClick={() => openEditForm(form)}
-                                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                                      className="min-h-[36px] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
                                     >
                                       Edit & Sheet
                                     </button>
@@ -2023,7 +2005,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                         type="button"
                                         onClick={() => requestDeleteForm(form)}
                                         aria-label={`Delete ${form.title}`}
-                                        className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                                        className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg cursor-pointer"
                                       >
                                         <Trash2 className="w-4 h-4" />
                                       </button>
@@ -2036,7 +2018,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">
+                      <div className={`${cardCls} p-10 text-center text-sm text-slate-500 dark:text-slate-400`}>
                         Select an event on the left or create a new SRC event.
                       </div>
                     )}
@@ -2046,17 +2028,15 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
               {/* TAB 2: REGISTRATIONS & GOOGLE SHEETS SYNC */}
               {activeTab === 'registrations' && (
-                <div className="flex-1 overflow-y-auto p-6 pt-4 space-y-5">
-                  <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 pt-4 space-y-5">
+                  <div className={`${cardCls} p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4`}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Select Event
-                        </label>
+                        <label className={labelCls}>Select Event</label>
                         <select
                           value={regEventId}
                           onChange={(e) => setRegEventId(e.target.value)}
-                          className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                          className={inputCls}
                         >
                           {events.map((ev) => (
                             <option key={ev.id} value={ev.id}>
@@ -2067,13 +2047,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Select Registration Form
-                        </label>
+                        <label className={labelCls}>Select Registration Form</label>
                         <select
                           value={regFormId}
                           onChange={(e) => setRegFormId(e.target.value)}
-                          className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                          className={inputCls}
                         >
                           {(formsByEvent[regEventId] || []).map((f) => (
                             <option key={f.id} value={f.id}>
@@ -2088,7 +2066,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       <button
                         type="button"
                         onClick={() => void loadRegistrations(regEventId, regFormId)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                        className={btnSecondaryCls}
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         Refresh
@@ -2098,7 +2076,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         type="button"
                         disabled={registrations.length === 0}
                         onClick={handleExportCsv}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                        className={`${btnSecondaryCls} disabled:opacity-50`}
                       >
                         <Download className="w-3.5 h-3.5" />
                         Export CSV
@@ -2108,7 +2086,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         type="button"
                         disabled={!activeRegForm?.googleSheetId || pendingSyncCount === 0}
                         onClick={requestSyncRegistrationsToSheet}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
                         Sync {pendingSyncCount} Pending to Google Sheets
@@ -2118,9 +2096,9 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
                   {/* Linked Sheet Info Strip */}
                   {activeRegForm && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-slate-600">
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-slate-600 dark:text-slate-300">
                       <div className="flex items-center gap-3 flex-wrap">
-                        <span className="font-mono tabular-nums font-medium text-[#171C26]">
+                        <span className="font-mono tabular-nums font-medium text-[#171C26] dark:text-slate-100">
                           Total Submissions: {registrations.length}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -2133,14 +2111,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           href={activeRegForm.googleSheetUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-medium text-emerald-800 hover:underline"
+                          className="inline-flex items-center gap-1.5 font-medium text-emerald-800 dark:text-emerald-400 hover:underline"
                         >
                           <FileSpreadsheet className="w-4 h-4" />
                           Open Linked Google Sheet ({activeRegForm.googleSheetName || 'Registrations'})
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       ) : (
-                        <span className="text-amber-800">
+                        <span className="text-amber-800 dark:text-amber-300">
                           No Google Sheet linked yet — edit this form under “Events & Forms Builder” to create or link a Google Sheet.
                         </span>
                       )}
@@ -2148,20 +2126,20 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   )}
 
                   {/* Submissions Data Table */}
-                  <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                  <div className={`${cardCls} overflow-hidden`}>
                     {loadingRegs ? (
                       <div className="p-12 flex justify-center">
-                        <Loader2 className="w-6 h-6 animate-spin text-[#1B3A6B]" />
+                        <Loader2 className="w-6 h-6 animate-spin text-[#1B3A6B] dark:text-[#C9A227]" />
                       </div>
                     ) : registrations.length === 0 ? (
-                      <div className="p-12 text-center text-sm text-slate-500">
+                      <div className="p-12 text-center text-sm text-slate-500 dark:text-slate-400">
                         No student registrations recorded for this form yet.
                       </div>
                     ) : (
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="bg-[#FAFAF8] border-b border-slate-200 text-slate-500 font-semibold">
+                            <tr className="bg-[#FAFAF8] dark:bg-[#0D1424] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
                               <th className="py-3 px-4">Student</th>
                               <th className="py-3 px-4">Department & Year</th>
                               <th className="py-3 px-4">Roll No.</th>
@@ -2171,35 +2149,38 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               <th className="py-3 px-4 text-right">Action</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100">
+                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                             {registrations.map((reg) => (
-                              <tr key={reg.id} className="hover:bg-slate-50/70">
-                                <td className="py-3 px-4 font-medium text-[#171C26]">
+                              <tr
+                                key={reg.id}
+                                className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                              >
+                                <td className="py-3 px-4 font-medium text-[#171C26] dark:text-slate-100">
                                   <div>{reg.studentName}</div>
-                                  <div className="text-[11px] text-slate-500 font-normal">
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">
                                     {reg.email}
                                   </div>
                                 </td>
-                                <td className="py-3 px-4 text-slate-600">
+                                <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
                                   <div>{reg.department}</div>
-                                  <div className="text-[11px] text-slate-400">
+                                  <div className="text-[11px] text-slate-400 dark:text-slate-500">
                                     {reg.year}
                                   </div>
                                 </td>
-                                <td className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                                <td className="py-3 px-4 font-mono tabular-nums text-slate-700 dark:text-slate-200">
                                   {reg.rollNumber}
                                 </td>
-                                <td className="py-3 px-4 font-mono tabular-nums text-slate-600">
+                                <td className="py-3 px-4 font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                   {reg.phone}
                                 </td>
-                                <td className="py-3 px-4 text-slate-600 max-w-xs">
+                                <td className="py-3 px-4 text-slate-600 dark:text-slate-300 max-w-xs">
                                   {Object.entries(reg.answers || {}).length === 0 ? (
-                                    <span className="text-slate-400">—</span>
+                                    <span className="text-slate-400 dark:text-slate-500">—</span>
                                   ) : (
                                     <div className="space-y-0.5">
                                       {Object.entries(reg.answers || {}).map(([k, v]) => (
                                         <div key={k} className="truncate">
-                                          <span className="text-slate-400">{k}: </span>
+                                          <span className="text-slate-400 dark:text-slate-500">{k}: </span>
                                           <span>
                                             {typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v)}
                                           </span>
@@ -2210,9 +2191,9 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 </td>
                                 <td className="py-3 px-4 font-medium">
                                   {reg.sheetSynced ? (
-                                    <span className="text-emerald-700">Synced</span>
+                                    <span className="text-emerald-700 dark:text-emerald-400">Synced</span>
                                   ) : (
-                                    <span className="text-amber-700">Pending</span>
+                                    <span className="text-amber-700 dark:text-amber-400">Pending</span>
                                   )}
                                 </td>
                                 <td className="py-3 px-4 text-right">
@@ -2236,7 +2217,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                       })
                                     }
                                     aria-label={`Delete registration for ${reg.studentName}`}
-                                    className="p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                                    className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 rounded cursor-pointer"
                                   >
                                     <Trash2 className="w-4 h-4" />
                                   </button>
@@ -2253,19 +2234,17 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
               {/* TAB 3: COUNCIL DIRECTORY MANAGER */}
               {activeTab === 'council' && (
-                <div className="flex-1 overflow-y-auto p-6 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
                   <form
                     onSubmit={handleSaveTeamMember}
-                    className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 space-y-3.5 self-start"
+                    className={`lg:col-span-5 ${cardCls} p-5 space-y-3.5 self-start`}
                   >
-                    <h3 className="font-serif text-lg font-medium text-[#171C26]">
+                    <h3 className="font-serif text-lg font-medium text-[#171C26] dark:text-slate-50">
                       {editingMemberId ? 'Edit Council Member' : 'Add Council Member'}
                     </h3>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Full Name *
-                      </label>
+                      <label className={labelCls}>Full Name *</label>
                       <input
                         type="text"
                         required
@@ -2275,14 +2254,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           setTeamDraft((p) => ({ ...p, name: e.target.value }))
                         }
                         placeholder="e.g., Aarav Meshram"
-                        className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                        className={inputCls}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Official SRC Post / Role *
-                      </label>
+                      <label className={labelCls}>Official SRC Post / Role *</label>
                       <input
                         type="text"
                         required
@@ -2292,15 +2269,13 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           setTeamDraft((p) => ({ ...p, post: e.target.value }))
                         }
                         placeholder="e.g., President (Student Body)"
-                        className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                        className={inputCls}
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Council Wing *
-                        </label>
+                        <label className={labelCls}>Council Wing *</label>
                         <select
                           value={teamDraft.wing}
                           onChange={(e) =>
@@ -2309,7 +2284,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               wing: e.target.value as CouncilWing,
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         >
                           {COUNCIL_WINGS.map((w) => (
                             <option key={w} value={w}>
@@ -2320,9 +2295,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Crest Tone
-                        </label>
+                        <label className={labelCls}>Crest Tone</label>
                         <select
                           value={teamDraft.accentTone}
                           onChange={(e) =>
@@ -2331,7 +2304,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               accentTone: e.target.value as AccentTone,
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         >
                           <option value="navy">Institutional Navy</option>
                           <option value="gold">Academic Gold</option>
@@ -2341,11 +2314,9 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Department *
-                        </label>
+                        <label className={labelCls}>Department *</label>
                         <input
                           type="text"
                           required
@@ -2357,14 +2328,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               department: e.target.value,
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Academic Year / Designation
-                        </label>
+                        <label className={labelCls}>Academic Year / Designation</label>
                         <input
                           type="text"
                           maxLength={40}
@@ -2372,16 +2341,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           onChange={(e) =>
                             setTeamDraft((p) => ({ ...p, year: e.target.value }))
                           }
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Monogram Initials
-                        </label>
+                        <label className={labelCls}>Monogram Initials</label>
                         <input
                           type="text"
                           maxLength={4}
@@ -2393,13 +2360,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             }))
                           }
                           placeholder="Auto"
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Display Order
-                        </label>
+                        <label className={labelCls}>Display Order</label>
                         <input
                           type="number"
                           min={1}
@@ -2411,15 +2376,13 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               order: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                          className={inputSmCls}
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Mandate / Bio
-                      </label>
+                      <label className={labelCls}>Mandate / Bio</label>
                       <textarea
                         rows={2}
                         maxLength={360}
@@ -2427,7 +2390,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         onChange={(e) =>
                           setTeamDraft((p) => ({ ...p, bio: e.target.value }))
                         }
-                        className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg"
+                        className={inputSmCls}
                       />
                     </div>
 
@@ -2439,7 +2402,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             setEditingMemberId(null);
                             setTeamDraft(EMPTY_TEAM_DRAFT);
                           }}
-                          className="px-3 py-2 text-xs text-slate-600 cursor-pointer"
+                          className="px-3 py-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -2447,7 +2410,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       <button
                         type="submit"
                         disabled={savingTeam || !isLiveDb}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-50 cursor-pointer"
+                        className={btnPrimaryCls}
                       >
                         {savingTeam && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                         <span>
@@ -2457,24 +2420,24 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     </div>
                   </form>
 
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <div className={`lg:col-span-7 ${cardCls} p-5 space-y-3`}>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Current Council Roster ({team.length})
                     </h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-slate-100 dark:divide-slate-800">
                       {team.map((member) => (
                         <div
                           key={member.id}
                           className="py-3 flex items-center justify-between gap-4"
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[#1B3A6B]">
+                            <div className="text-xs font-semibold text-[#1B3A6B] dark:text-[#E2BC45]">
                               {member.post}
                             </div>
-                            <div className="text-sm font-medium text-[#171C26]">
+                            <div className="text-sm font-medium text-[#171C26] dark:text-slate-100">
                               {member.name}
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
                               {member.wing} · {member.department}
                             </div>
                           </div>
@@ -2496,7 +2459,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                   accentTone: member.accentTone,
                                 });
                               }}
-                              className="px-2.5 py-1 text-xs border border-slate-200 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                              className="min-h-[34px] px-3 py-1 text-xs border border-slate-200 dark:border-slate-700 rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
                             >
                               Edit
                             </button>
@@ -2505,7 +2468,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                                 type="button"
                                 onClick={() => requestDeleteMember(member)}
                                 aria-label={`Delete ${member.name}`}
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                                className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 rounded cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -2529,18 +2492,18 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => !confirmBusy && setConfirmDialog(null)}
-                  className="absolute inset-0 bg-[#0F172A]/55"
+                  className="absolute inset-0 bg-[#0F172A]/65 backdrop-blur-xs"
                 />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  className="relative z-10 max-w-md w-full bg-white border border-slate-200 rounded-xl p-6 shadow-xl space-y-4"
+                  className="relative z-10 max-w-md w-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-xl space-y-4"
                 >
-                  <h4 className="font-serif text-xl font-medium text-[#171C26]">
+                  <h4 className="font-serif text-xl font-medium text-[#171C26] dark:text-slate-50">
                     {confirmDialog.title}
                   </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {confirmDialog.description}
                   </p>
                   <div className="flex items-center justify-end gap-2.5 pt-2">
@@ -2548,7 +2511,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       type="button"
                       disabled={confirmBusy}
                       onClick={() => setConfirmDialog(null)}
-                      className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                      className={btnSecondaryCls}
                     >
                       Cancel
                     </button>
@@ -2573,10 +2536,10 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           setConfirmBusy(false);
                         }
                       }}
-                      className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white rounded-lg disabled:opacity-60 cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-2 min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg disabled:opacity-60 cursor-pointer ${
                         confirmDialog.tone === 'danger'
-                          ? 'bg-red-700 hover:bg-red-800'
-                          : 'bg-[#1B3A6B] hover:bg-[#132B52]'
+                          ? 'bg-red-700 hover:bg-red-800 text-white'
+                          : 'bg-[#1B3A6B] hover:bg-[#132B52] dark:bg-[#C9A227] dark:hover:bg-[#E2BC45] text-white dark:text-[#0A0F1A]'
                       }`}
                     >
                       {confirmBusy && (

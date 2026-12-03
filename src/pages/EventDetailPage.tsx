@@ -46,6 +46,9 @@ function formatDate(dateStr: string): string {
   });
 }
 
+const inputBaseClass =
+  'w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] dark:bg-[#0D1424] text-[#171C26] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-[#162033] focus:outline-none focus:border-[#1B3A6B] dark:focus:border-[#60A5FA] focus:ring-2 focus:ring-[#1B3A6B]/15 dark:focus:ring-sky-500/20 transition-colors';
+
 export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   event,
   forms,
@@ -106,18 +109,18 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
   if (!event) {
     return (
-      <section className="py-24 bg-[#FAFAF8]">
-        <div className="max-w-xl mx-auto px-6 text-center bg-white border border-slate-200 rounded-xl p-10">
-          <h1 className="font-serif text-2xl font-medium text-[#171C26] mb-2">
+      <section className="py-24 bg-[#FAFAF8] dark:bg-[#0A0F1A]">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 text-center bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-10">
+          <h1 className="font-serif text-2xl font-medium text-[#171C26] dark:text-slate-50 mb-2">
             Event Not Found
           </h1>
-          <p className="text-sm text-slate-600 mb-6">
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
             The event you are looking for may have been moved or removed.
           </p>
           <button
             type="button"
             onClick={() => navigate({ name: 'upcoming' })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 text-sm font-medium text-white bg-[#1B3A6B] dark:bg-[#2B5BB5] rounded-xl hover:bg-[#132B52] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Return to Upcoming Events
@@ -212,16 +215,16 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   };
 
   return (
-    <div className="bg-[#FAFAF8] pb-24">
+    <div className="bg-[#FAFAF8] dark:bg-[#0A0F1A] pb-16 sm:pb-24 transition-colors duration-300">
       {/* Top Breadcrumb & Event Header */}
-      <section className="pt-10 pb-12 bg-white border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="pt-8 pb-10 sm:pt-10 sm:pb-12 bg-white dark:bg-[#0D1424] border-b border-slate-200/80 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() =>
               navigate({ name: isUpcoming ? 'upcoming' : 'past-events' })
             }
-            className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-[#1B3A6B] mb-6 cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[40px] text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] dark:hover:text-[#60A5FA] mb-5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>
@@ -229,11 +232,11 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             </span>
           </button>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs text-slate-500 mb-3 flex-wrap">
-                  <span className="font-semibold text-[#9A6B16]">
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3 flex-wrap">
+                  <span className="font-semibold text-[#9A6B16] dark:text-[#E2B354]">
                     {event.category}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -246,36 +249,40 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   </span>
                 </div>
 
-                <h1 className="font-serif text-3xl lg:text-5xl font-medium text-[#171C26] leading-[1.12] text-balance mb-5">
+                <h1 className="font-serif text-3xl lg:text-5xl font-medium text-[#171C26] dark:text-slate-50 leading-[1.12] text-balance mb-5">
                   {event.title}
                 </h1>
 
-                <p className="text-base text-slate-600 leading-[1.75] mb-6">
+                <p className="text-[15px] sm:text-base text-slate-600 dark:text-slate-300 leading-[1.75] mb-6">
                   {event.description}
                 </p>
               </div>
 
               {/* Logistics Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-200 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-200 dark:border-slate-800 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <Calendar className="w-4 h-4 text-[#1B3A6B] shrink-0 mt-0.5" />
+                  <Calendar className="w-4 h-4 text-[#1B3A6B] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-[#171C26]">
+                    <div className="font-semibold text-[#171C26] dark:text-slate-100">
                       {formatDate(event.date)}
                     </div>
                     {event.time && (
-                      <div className="text-slate-500 mt-0.5">{event.time}</div>
+                      <div className="text-slate-500 dark:text-slate-400 mt-0.5">
+                        {event.time}
+                      </div>
                     )}
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#1B3A6B] shrink-0 mt-0.5" />
-                  <div className="text-slate-700 font-medium">{event.venue}</div>
+                  <MapPin className="w-4 h-4 text-[#1B3A6B] dark:text-[#60A5FA] shrink-0 mt-0.5" />
+                  <div className="text-slate-700 dark:text-slate-200 font-medium">
+                    {event.venue}
+                  </div>
                 </div>
                 {event.attendeesCount ? (
                   <div className="flex items-start gap-2.5">
-                    <Users className="w-4 h-4 text-[#1B3A6B] shrink-0 mt-0.5" />
-                    <div className="font-mono tabular-nums text-slate-700">
+                    <Users className="w-4 h-4 text-[#1B3A6B] dark:text-[#60A5FA] shrink-0 mt-0.5" />
+                    <div className="font-mono tabular-nums text-slate-700 dark:text-slate-200">
                       {event.attendeesCount}{' '}
                       {isUpcoming ? 'Expected Capacity' : 'Recorded Attendees'}
                     </div>
@@ -285,7 +292,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+              <div className="h-full min-h-[240px] sm:min-h-[280px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
                 {event.coverImage && !imgFailed ? (
                   <img
                     src={event.coverImage}
@@ -295,11 +302,11 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] to-[#E5EBF3]">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#9A6B16] mb-2">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#EEF2F7] to-[#E5EBF3] dark:from-[#162033] dark:to-[#111827]">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#9A6B16] dark:text-[#E2B354] mb-2">
                       {event.category}
                     </span>
-                    <span className="font-serif text-xl text-[#1B3A6B]">
+                    <span className="font-serif text-xl text-[#1B3A6B] dark:text-[#60A5FA]">
                       {event.title}
                     </span>
                   </div>
@@ -311,22 +318,22 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       </section>
 
       {/* Main Content: Highlights + Full Multi-Form Registration Workspace */}
-      <section className="pt-12 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="pt-10 sm:pt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left Rail: Highlights & Tracks */}
           <div className="lg:col-span-4 space-y-6">
             {event.highlights && event.highlights.length > 0 && (
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3.5">
-                <h2 className="font-serif text-lg font-medium text-[#171C26]">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3.5">
+                <h2 className="font-serif text-lg font-medium text-[#171C26] dark:text-slate-50">
                   {isUpcoming ? 'Event Highlights & Tracks' : 'Recorded Outcomes'}
                 </h2>
                 <ul className="space-y-2.5">
                   {event.highlights.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed"
+                      className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#1B3A6B] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#1B3A6B] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -335,12 +342,12 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             )}
 
             {isUpcoming && forms.length > 0 && (
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
-                <h2 className="font-serif text-lg font-medium text-[#171C26]">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+                <h2 className="font-serif text-lg font-medium text-[#171C26] dark:text-slate-50">
                   Available Forms ({forms.length})
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Switch between registration forms attached to this event:
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Select a registration form attached to this event:
                 </p>
                 <div className="space-y-2 pt-1">
                   {forms.map((form) => {
@@ -353,10 +360,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           setSelectedFormId(form.id);
                           setReceipt(null);
                         }}
-                        className={`w-full text-left px-4 py-3 rounded-lg border transition-all cursor-pointer ${
+                        className={`w-full min-h-[52px] text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#1B3A6B] text-white border-[#1B3A6B] shadow-xs'
-                            : 'bg-[#FAFAF8] text-slate-700 border-slate-200 hover:border-[#1B3A6B]/40 hover:bg-white'
+                            ? 'bg-[#1B3A6B] dark:bg-[#2B5BB5] text-white border-[#1B3A6B] dark:border-[#2B5BB5] shadow-xs'
+                            : 'bg-[#FAFAF8] dark:bg-[#0D1424] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-[#1B3A6B]/40 dark:hover:border-sky-400/50 hover:bg-white dark:hover:bg-[#162033]'
                         }`}
                       >
                         <div className="text-xs font-semibold leading-snug">
@@ -364,7 +371,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                         </div>
                         <div
                           className={`text-[11px] mt-0.5 ${
-                            active ? 'text-white/80' : 'text-slate-500'
+                            active ? 'text-white/80' : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           {form.formType}
@@ -382,11 +389,11 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
           {/* Right Main Area: Registration Form or Archive Notice */}
           <div className="lg:col-span-8">
             {!isUpcoming ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-8 space-y-4">
-                <h2 className="font-serif text-2xl font-medium text-[#171C26]">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-7 sm:p-8 space-y-4">
+                <h2 className="font-serif text-2xl font-medium text-[#171C26] dark:text-slate-50">
                   Archived Event Record
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   This event has concluded and is archived in the JIT SRC
                   institutional chronicle. Explore our upcoming calendar to register
                   for active campus competitions, workshops, and volunteering drives.
@@ -395,18 +402,18 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   <button
                     type="button"
                     onClick={() => navigate({ name: 'upcoming' })}
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] cursor-pointer"
+                    className="min-h-[46px] px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3A6B] dark:bg-[#2B5BB5] rounded-xl hover:bg-[#132B52] cursor-pointer"
                   >
                     Browse Upcoming Events
                   </button>
                 </div>
               </div>
             ) : forms.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-                <h2 className="font-serif text-2xl font-medium text-[#171C26] mb-2">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+                <h2 className="font-serif text-2xl font-medium text-[#171C26] dark:text-slate-50 mb-2">
                   Registration Opening Soon
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   No registration forms have been attached to this event yet. Admins
                   can add forms in the Admin Portal.
                 </p>
@@ -415,15 +422,15 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white border border-emerald-200 rounded-xl p-8 space-y-5"
+                className="bg-white dark:bg-[#111827] border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-6 sm:p-8 space-y-5"
               >
                 <div className="flex items-start gap-3">
-                  <ClipboardCheck className="w-7 h-7 text-emerald-700 shrink-0 mt-0.5" />
+                  <ClipboardCheck className="w-7 h-7 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <h2 className="font-serif text-2xl font-medium text-emerald-950">
+                    <h2 className="font-serif text-2xl font-medium text-emerald-950 dark:text-emerald-200">
                       Registration Confirmed
                     </h2>
-                    <p className="text-sm text-slate-600 mt-1">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                       Thank you, <strong>{receipt.studentName}</strong>. Your
                       registration for <strong>{receipt.formTitle}</strong> has been
                       received.
@@ -431,22 +438,24 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#FAFAF8] border border-slate-200 rounded-lg p-5 text-xs space-y-2">
+                <div className="bg-[#FAFAF8] dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 rounded-xl p-5 text-xs space-y-2.5">
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-500">Reference ID</span>
-                    <span className="font-mono font-semibold text-[#171C26]">
+                    <span className="text-slate-500 dark:text-slate-400">Reference ID</span>
+                    <span className="font-mono font-semibold text-[#171C26] dark:text-slate-100">
                       {receipt.id}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-500">Event</span>
-                    <span className="font-medium text-[#171C26] text-right">
+                    <span className="text-slate-500 dark:text-slate-400">Event</span>
+                    <span className="font-medium text-[#171C26] dark:text-slate-100 text-right">
                       {event.title}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-500">Google Sheets Sync</span>
-                    <span className="font-medium text-emerald-800 text-right">
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Google Sheets Sync
+                    </span>
+                    <span className="font-medium text-emerald-800 dark:text-emerald-400 text-right">
                       {receipt.savedMode === 'firestore'
                         ? receipt.webhookForwarded
                           ? 'Saved to Firestore & Pushed to Google Sheet'
@@ -456,11 +465,11 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="px-5 py-2.5 text-xs font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 text-xs font-semibold text-white bg-[#1B3A6B] dark:bg-[#2B5BB5] rounded-xl hover:bg-[#132B52] cursor-pointer"
                   >
                     Submit Another Registration
                   </button>
@@ -468,7 +477,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     <button
                       type="button"
                       onClick={() => navigate({ name: 'admin' })}
-                      className="px-4 py-2.5 text-xs font-medium text-[#1B3A6B] bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2.5 text-xs font-medium text-[#1B3A6B] dark:text-[#60A5FA] bg-white dark:bg-[#162033] border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 cursor-pointer"
                     >
                       Open Admin Portal to Initialize Database
                     </button>
@@ -476,33 +485,33 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 </div>
               </motion.div>
             ) : activeForm ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-7 lg:p-8">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-6 mb-6 border-b border-slate-200">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 lg:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5 flex-wrap">
-                      <span className="font-semibold text-[#1B3A6B]">
+                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5 flex-wrap">
+                      <span className="font-semibold text-[#1B3A6B] dark:text-[#60A5FA]">
                         {activeForm.formType}
                       </span>
                       {activeForm.googleSheetId && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                          <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
                             <FileSpreadsheet className="w-3.5 h-3.5" />
                             Linked with Google Sheets
                           </span>
                         </>
                       )}
                     </div>
-                    <h2 className="font-serif text-2xl font-medium text-[#171C26]">
+                    <h2 className="font-serif text-2xl font-medium text-[#171C26] dark:text-slate-50">
                       {activeForm.title}
                     </h2>
                     {activeForm.description && (
-                      <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
                         {activeForm.description}
                       </p>
                     )}
                   </div>
-                  <div className="text-xs text-slate-500 shrink-0 sm:text-right space-y-1">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 shrink-0 sm:text-right space-y-1">
                     {activeForm.deadline && (
                       <div className="font-mono tabular-nums">
                         Deadline: {activeForm.deadline}
@@ -517,13 +526,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 </div>
 
                 {!activeForm.isOpen ? (
-                  <div className="py-10 text-center text-sm text-slate-600">
+                  <div className="py-10 text-center text-sm text-slate-600 dark:text-slate-300">
                     This registration form is currently closed for new entries.
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {!isLiveDb && (
-                      <div className="bg-amber-50 border border-amber-200/80 rounded-lg px-4 py-3 text-xs text-amber-900">
+                      <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 rounded-xl px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
                         Preview mode active. Visit the{' '}
                         <button
                           type="button"
@@ -538,8 +547,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Full Name <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          Full Name <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
@@ -548,13 +557,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           value={studentName}
                           onChange={(e) => setStudentName(e.target.value)}
                           placeholder="e.g., Tanvi Deshpande"
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B] focus:ring-2 focus:ring-[#1B3A6B]/15"
+                          className={inputBaseClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          College / Personal Email <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          College / Personal Email <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="email"
@@ -563,13 +572,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="student@jitnagpur.edu.in"
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B] focus:ring-2 focus:ring-[#1B3A6B]/15"
+                          className={inputBaseClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Mobile Number <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          Mobile Number <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="tel"
@@ -578,13 +587,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98XXXXXXXX"
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B] focus:ring-2 focus:ring-[#1B3A6B]/15"
+                          className={inputBaseClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Roll / Enrollment Number <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          Roll / Enrollment Number <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
@@ -593,18 +602,18 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           value={rollNumber}
                           onChange={(e) => setRollNumber(e.target.value)}
                           placeholder="e.g., JIT24CS042"
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B] focus:ring-2 focus:ring-[#1B3A6B]/15"
+                          className={inputBaseClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Department / School <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          Department / School <span className="text-red-500">*</span>
                         </label>
                         <select
                           value={department}
                           onChange={(e) => setDepartment(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B]"
+                          className={inputBaseClass}
                         >
                           {JIT_DEPARTMENTS.map((dept) => (
                             <option key={dept} value={dept}>
@@ -615,13 +624,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Academic Year <span className="text-red-600">*</span>
+                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                          Academic Year <span className="text-red-500">*</span>
                         </label>
                         <select
                           value={year}
                           onChange={(e) => setYear(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B]"
+                          className={inputBaseClass}
                         >
                           {ACADEMIC_YEARS.map((yr) => (
                             <option key={yr} value={yr}>
@@ -633,8 +642,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     </div>
 
                     {activeForm.fields.length > 0 && (
-                      <div className="pt-5 border-t border-slate-200 space-y-4">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {activeForm.formType} Information
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -648,7 +657,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                                 className={fullWidth ? 'sm:col-span-2' : ''}
                               >
                                 {field.type === 'checkbox' ? (
-                                  <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer pt-1">
+                                  <label className="flex items-start gap-3 min-h-[44px] text-sm text-slate-700 dark:text-slate-200 cursor-pointer pt-1">
                                     <input
                                       type="checkbox"
                                       checked={Boolean(answers[field.id])}
@@ -658,21 +667,21 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                                           [field.id]: e.target.checked,
                                         }))
                                       }
-                                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#1B3A6B]"
+                                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#1B3A6B]"
                                     />
                                     <span>
                                       {field.label}
                                       {field.required && (
-                                        <span className="text-red-600 ml-1">*</span>
+                                        <span className="text-red-500 ml-1">*</span>
                                       )}
                                     </span>
                                   </label>
                                 ) : (
                                   <>
-                                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                       {field.label}
                                       {field.required && (
-                                        <span className="text-red-600 ml-1">*</span>
+                                        <span className="text-red-500 ml-1">*</span>
                                       )}
                                     </label>
                                     {field.type === 'select' ? (
@@ -685,7 +694,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                                             [field.id]: e.target.value,
                                           }))
                                         }
-                                        className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B]"
+                                        className={inputBaseClass}
                                       >
                                         {(field.options || []).map((opt) => (
                                           <option key={opt} value={opt}>
@@ -706,7 +715,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                                             [field.id]: e.target.value,
                                           }))
                                         }
-                                        className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B]"
+                                        className={inputBaseClass}
                                       />
                                     ) : (
                                       <input
@@ -721,7 +730,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                                             [field.id]: e.target.value,
                                           }))
                                         }
-                                        className="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#1B3A6B]"
+                                        className={inputBaseClass}
                                       />
                                     )}
                                   </>
@@ -734,16 +743,16 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     )}
 
                     {errorMsg && (
-                      <div className="bg-red-50 border border-red-200 text-red-800 text-xs rounded-lg px-4 py-3">
+                      <div className="bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-xs rounded-xl px-4 py-3">
                         {errorMsg}
                       </div>
                     )}
 
-                    <div className="flex items-center justify-end gap-3 pt-2">
+                    <div className="flex items-center justify-end pt-2">
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#1B3A6B] rounded-lg hover:bg-[#132B52] disabled:opacity-60 transition-colors cursor-pointer"
+                        className="btn-sheen w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white bg-[#1B3A6B] dark:bg-[#2B5BB5] rounded-xl hover:bg-[#132B52] dark:hover:bg-[#3B6FD4] disabled:opacity-60 transition-colors cursor-pointer"
                       >
                         {submitting && (
                           <Loader2 className="w-4 h-4 animate-spin" />

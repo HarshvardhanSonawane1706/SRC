@@ -10,9 +10,12 @@ import {
 import { DEFAULT_EVENTS, DEFAULT_FORMS, DEFAULT_TEAM } from './data/seedData';
 import { RegistrationForm, SrcEvent, TeamMember } from './types';
 import { useRouter } from './lib/router';
+import { useTheme } from './lib/theme';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
+import { LogoSplashIntro } from './components/LogoSplashIntro';
 import { AdminPortalModal } from './components/AdminPortalModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -32,6 +35,8 @@ function groupDefaultForms(): Record<string, RegistrationForm[]> {
 
 export default function App() {
   const { route, navigate } = useRouter();
+  const { isDark, toggleTheme } = useTheme();
+  const [showSplash, setShowSplash] = useState<boolean>(true);
 
   const [events, setEvents] = useState<SrcEvent[]>(DEFAULT_EVENTS);
   const [formsByEvent, setFormsByEvent] =
@@ -40,6 +45,21 @@ export default function App() {
   const [isLiveDb, setIsLiveDb] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [adminUser, setAdminUser] = useState<User | null>(null);
+
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
+  useEffect(() => {
+    if (showSplash) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showSplash]);
 
   const refreshData = useCallback(async () => {
     setLoading(true);
@@ -121,8 +141,17 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#171C26]">
-        <Navbar currentRoute={route} navigate={navigate} />
+      <AnimatePresence>
+        {showSplash && <LogoSplashIntro onComplete={handleSplashComplete} />}
+      </AnimatePresence>
+
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-[#FAFAF8] dark:bg-[#0A0F1A] text-[#171C26] dark:text-slate-100 transition-colors duration-300">
+        <Navbar
+          currentRoute={route}
+          navigate={navigate}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
 
         <main className="flex-1">
           <AnimatePresence mode="wait">
@@ -135,6 +164,7 @@ export default function App() {
             >
               {route.name === 'home' && (
                 <HomePage
+                  isDark={isDark}
                   events={events}
                   formsByEvent={formsByEvent}
                   team={team}
@@ -190,6 +220,7 @@ export default function App() {
         </main>
 
         <Footer navigate={navigate} />
+        <MobileBottomNav currentRoute={route} navigate={navigate} />
       </div>
     </ErrorBoundary>
   );
